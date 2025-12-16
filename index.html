@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap" rel="stylesheet">
+
+    <title>TEKST HIER</title>
+    <style>
+        /* CSS goes here */
+        #evnelope{
+            position: relative;
+            width: 400px;
+            height: 260px;
+            border-bottom-left-radius: 6px;
+            border-bottom-right-radius: 6px;
+            margin-left: auto;
+            margin-right: auto;
+            top: 120px;
+            background-color: #7BBAB9;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        
+        .evnelope-wrapper {
+    margin-top: 100px; /* pushes everything down */
+}
+        .front{
+            position: absolute;
+            width: 0;
+            height: 0;
+            z-index: 3;
+        }
+        .flap{
+            border-left: 200px solid transparent;
+            border-right: 200px solid transparent;
+            border-bottom: 65px solid transparent;
+            border-top: 150px solid #7BBAB9;
+            transform-origin: top;
+        }
+        .pocket{
+            border-left: 200px solid #DEFAF8;
+            border-right: 200px solid #DEFAF8;
+            border-bottom: 200px solid #BFE3DF;
+            border-top: 65px solid transparent;
+            border-bottom-left-radius: 6px;
+            border-bottom-right-radius: 6px;
+        }
+        .letter{
+            position: relative;
+            background-color: #fff;
+            width: 90%;
+            font-family: "Comic Relief", system-ui;
+            margin-left: auto;
+            margin-right: auto;
+            height: 90%;
+            top: 5%;
+            border-radius: 6px;
+            box-shadow: 0 2px 26px rgba(0,0,0,0.12);
+        }
+        .letter:after{
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: none;
+        }
+        
+        .rainbow-text {
+    font-weight: bold;  /* keeps it bold */
+    background: linear-gradient(
+        135deg,            /* diagonal rainbow */
+        red, orange, yellow, green, blue, indigo, violet, pink, purple
+    );
+    -webkit-background-clip: text;  /* make gradient visible only on text */
+    -webkit-text-fill-color: transparent;
+    display: inline-block;           /* fixes text clipping issues */
+}
+
+       
+        .words {
+    position: absolute;
+    left: 0;              /* start at left edge of the letter */
+    width: 100%;           /* span the full width of the letter */
+    text-align: center;    /* center text inside the div */
+}
+       
+        .words.line1{
+            top: 8%;
+            font-size: 20px;
+            
+        }
+        
+        .words.line2{
+            top: 25%;
+            font-size: 14px;
+             color: #298A7F; 
+        }
+        .words.line3{
+            top: 32%;
+            font-size: 14px;
+            color: #298A7F; 
+        }
+        .words.line4{
+            top: 38%;
+              font-size: 14px;
+               color: #298A7F; 
+        }
+        
+        .words.line5{
+            top: 50%;
+            font-size: 14px;
+             color: #298A7F; 
+        }
+        
+         .words.line6{
+            top: 55%;
+            font-size: 14px;
+             color: #298A7F; 
+        }
+        
+         .words.line7{
+            top: 70%;
+            font-size: 10px;
+             color: #298A7F; 
+        }
+        .open .flap{
+            transform: rotateX(180deg);
+            transition: transform 0.4s ease, z-index 0.6s;
+            z-index: 1;
+        }
+        .close .flap{
+            transform: rotateX(0deg);
+            transition: transform 0.4s 0.6s ease, z-index 1s;
+            z-index: 5;
+        }
+        .close .letter{
+            transform: translateY(0px);
+            transition: transform 0.4s ease, z-index 1s;
+            z-index: 1;
+        }
+        .open .letter{
+            transform: translateY(-210px);
+            transition: transform 0.4s 0.6s ease, z-index 0.6s;
+            z-index: 2;
+        } 
+
+
+/* CONFETTI — GUARANTEED TO SHOW */
+
+.hearts{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.heart{
+    position: absolute;
+    top: 70%;
+    width: 8px;
+    height: 14px;
+    border-radius:40%;
+    animation: animate linear infinite, sideSway ease-in-out infinite alternate;
+}
+
+/* random-ish variety */
+.heart:nth-child(1){ left: 5%; width: 8px; height: 8px; background:#ffcc00; animation-duration:4s,2s; }
+.heart:nth-child(2){ left: 15%; width: 12px; height: 12px; background:#ff5da2; animation-duration:5s,3s; }
+.heart:nth-child(3){ left: 25%; width: 15px; height: 15px;background:#00c2ff; animation-duration:6s,2.5s; }
+.heart:nth-child(4){ left: 35%; width: 8px; height: 8px;background:#7cffcb; animation-duration:4.5s,3.5s; }
+.heart:nth-child(5){ left: 45%; width: 12px; height: 12px;background:#ffd166; animation-duration:5.5s,2s; }
+.heart:nth-child(6){ left: 55%; width: 8px; height: 8px;background:#c77dff; animation-duration:6.5s,3s; }
+.heart:nth-child(7){ left: 65%;width: 12px; height: 12px; background:#ff8fab; animation-duration:4.8s,2.8s; }
+.heart:nth-child(8){ left: 75%; width: 15px; height: 15px;background:#4d96ff; animation-duration:5.8s,3.2s; }
+.heart:nth-child(9){ left: 85%; width: 6px; height: 6px;background:#80ffdb; animation-duration:6.8s,2.4s; }
+.heart:nth-child(10){ left: 95%; width: 8px; height: 8px;background:#ffd6a5; animation-duration:4.2s,3.6s; }
+
+.heart::before,
+.heart::after{
+    content: none;
+}
+
+.close .heart{
+    opacity: 0;
+    animation: none;
+}
+
+
+/* visible colors + animation */
+.a1{
+    left: 20%;
+    background: #ffcc00;
+    animation: animate 4s linear infinite, sideSway 2s ease-in-out infinite alternate;
+}
+.a2{
+    left: 50%;
+    background: #00c2ff;
+    animation: animate 5s linear infinite, sideSway 3s ease-in-out infinite alternate;
+}
+.a3{
+    left: 75%;
+    background: #ff5da2;
+    animation: animate 6s linear infinite, sideSway 2.5s ease-in-out infinite alternate;
+}
+
+
+
+
+
+        @keyframes animate{
+            0%{ top: 0; }
+            100%{ top: -900px; }
+        }
+        @keyframes sideSway{
+            0%{ margin-left: 0px; }
+            100%{ margin-left: 50px; }
+        }
+        body{
+            background-color: #F2FAFA;
+        }
+        .evnelope-wrapper{
+            height: 350px;
+        }
+        .reset{
+            text-align: center;
+        }
+        .reset button{
+            font-weight: 800;
+            font-style: normal;
+            transition: all 0.1s linear;
+            --webkit-appearance: none;
+            background-color: transparent;
+            border: 2px solid #0077b2;
+            border-radius: 4px;
+            color: #0077b2;
+            display: inline-block;
+            font-size: 14px;
+            text-transform: uppercase;
+            margin: 5px;
+            padding: 10px;
+            line-height: 1em;
+            text-decoration: none;
+            min-width: 120px;
+            outline: none;
+        }
+        .reset button:hover{
+            background-color: #0077b2;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="evnelope-wrapper">
+        <div id="evnelope" class="close">
+            <div class="front flap"></div>
+            <div class="front pocket"></div>
+
+<div class="letter">
+    <div class="words line1">
+        🎉 <span class="rainbow-text"><strong>GELUKKIGE VERJAARDAG!</strong></span> 🎉
+    </div>
+    <div class="words line2"></div>
+    <div class="words line3"></div>
+    <div class="words line4">tekst hier</div>
+    <div class="words line5"></div>
+    <div class="words line6"></div>
+    <div class="words line7"></div>
+</div>
+
+<div class="hearts">
+    <div class="heart" style="top:100%;"></div>
+    <div class="heart" style="top:95%;"></div>
+    <div class="heart" style="top:90%;"></div>
+    <div class="heart" style="top:85%;"></div>
+    <div class="heart" style="top:80%;"></div>
+    <div class="heart" style="top:75%;"></div>
+    <div class="heart" style="top:70%;"></div>
+    <div class="heart" style="top:65%;"></div>
+    <div class="heart" style="top:60%;"></div>
+    <div class="heart" style="top:25%;"></div>
+</div>
+
+
+        </div>
+    </div>
+
+    <script>
+        // JS goes here
+        document.addEventListener("DOMContentLoaded", function(){
+            const envelope = document.getElementById("evnelope");
+            const btnOpen = document.getElementById("open");
+            const btnReset = document.getElementById("close");
+
+            function openEnvelope(){
+                envelope.classList.add("open");
+                envelope.classList.remove("close");
+            }
+
+            function closeEnvelope(){
+                envelope.classList.add("close");
+                envelope.classList.remove("open");
+            }
+
+            envelope.addEventListener("click", openEnvelope);
+            btnOpen.addEventListener("click", openEnvelope);
+            btnReset.addEventListener("click", closeEnvelope);
+        });
+    </script>
+</body>
+</html>
+
